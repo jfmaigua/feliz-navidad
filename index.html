@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Feliz Navidad ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(#b30000, #ff4d4d);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-top: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        img {
+            width: 250px;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.7);
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #fff;
+            color: #b30000;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        #mensaje {
+            margin-top: 30px;
+            font-size: 1.5em;
+            display: none;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .snow {
+            position: fixed;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎄 Feliz Navidad, mi amor ❤️</h1>
+
+    <img src="amor.jpg" alt="Mi persona favorita">
+
+    <p>La chica más hermosa que Santa jamás pudo envolver 🎅✨</p>
+
+    <button onclick="mostrarMensaje()">🎁 Abrir regalo</button>
+
+    <div id="mensaje">
+        💖 Te amo más que a los regalos,  
+        más que a la Navidad  
+        y más que al chocolate caliente ☕  
+        <br><br>
+        Gracias por hacer mi vida más feliz ❤️
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            document.getElementById("mensaje").style.display = "block";
+        }
+
+        
+        function crearNieve() {
+            const snow = document.createElement("div");
+            snow.classList.add("snow");
+            snow.innerHTML = "❄";
+            snow.style.left = Math.random() * window.innerWidth + "px";
+            snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            snow.style.fontSize = (Math.random() * 10 + 10) + "px";
+            document.body.appendChild(snow);
+
+            setTimeout(() => {
+                snow.remove();
+            }, 5000);
+        }
+
+        setInterval(crearNieve, 200);
+    </script>
+
+</body>
+</html>
